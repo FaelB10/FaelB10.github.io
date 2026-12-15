@@ -131,7 +131,7 @@ export const softSkills = [
 
 export const stats = [
   { value: 2, suffix: 'e', label: 'Année' },
-  { value: 10, suffix: '+', label: 'Projets' },
+  { value: 10, suffix: '', label: 'Projets' },
   { value: 3, suffix: '', label: 'Jobs' },
 ]
 
