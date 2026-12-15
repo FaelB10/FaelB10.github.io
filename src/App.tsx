@@ -33,8 +33,8 @@ function Profile() {
       <div className="wrap grid gap-10 md:grid-cols-[280px_1fr] md:gap-16">
         <img
           src="img/fael.webp"
-          width={479}
-          height={689}
+          width={840}
+          height={1076}
           loading="lazy"
           alt="Faël Baadi"
           className="aspect-[4/5] w-full max-w-[280px] rounded-2xl object-cover object-top"
