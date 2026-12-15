@@ -10,7 +10,7 @@ function Hero() {
       <div className="enter">
         {/* padding-top : le tréma du Ë dépasse de l'interligne serré */}
         <h1 className="pt-[0.22em] font-name text-[clamp(72px,10vw,136px)] uppercase leading-[0.96]">
-          Faël<br />Baadi
+          Faël <br />Baadi
         </h1>
         <p className="mt-6 text-2xl font-medium">Développeur full-stack</p>
         <p className="mt-3 max-w-md text-balance text-lg leading-7 text-secondary">
