@@ -1,72 +1,60 @@
 @import "tailwindcss" source("../src");
 
 @theme {
-  --color-green: #00e676;
-  --color-green-dark: #00a152;
-  --color-ink: #04080a;
-  --color-navy: #050d14;
-  --color-paper: #f0f4f0;
-  --color-grey: #93a7b1; /* 7.6:1 sur --color-ink */
-  --color-mid: #c8d8de;
-  --color-card: #0b1a10;
-  --font-display: 'Anton', sans-serif;
+  --color-page: #121413;
+  --color-card: #181b19;
+  --color-raised: #232725;
+  --color-line: rgb(236 239 236 / 0.1);
+  --color-field: #6f7772; /* bord des champs : 3:1 minimum sur la page */
+  --color-primary: #ecefec;
+  --color-secondary: #a8afaa;
+  --color-muted: #8a928d;
+  --color-accent: #00e676;
+  --font-name: 'Anton', 'Arial Narrow', sans-serif;
   --font-sans: 'Barlow', system-ui, sans-serif;
-  --font-cond: 'Barlow Condensed', 'Barlow', sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html { scroll-behavior: smooth; }
-body {
-  background: var(--color-ink);
-  color: var(--color-paper);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
+html { scroll-behavior: smooth; scroll-padding-top: 88px; color-scheme: dark; }
+body { background: var(--color-page); color: var(--color-primary); font-family: var(--font-sans); }
+::selection { background: var(--color-accent); color: var(--color-page); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+@layer components {
+  .wrap { margin-inline: auto; max-width: 1200px; padding-inline: 24px; }
+  .section { border-top: 1px solid var(--color-line); padding-block: 80px; }
+  .title { font-size: 36px; line-height: 40px; font-weight: 500; letter-spacing: -0.01em; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 48px; padding-inline: 20px; border-radius: 10px;
+    font-size: 16px; font-weight: 500;
+    transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-main { background: var(--color-accent); color: var(--color-page); }
+  .btn-main:hover { background: #33eb91; }
+  .btn-quiet { background: var(--color-raised); box-shadow: inset 0 0 0 1px var(--color-line); }
+  .btn-quiet:hover { background: #2d322f; }
+
+  .link {
+    font-weight: 500; text-decoration: underline; text-underline-offset: 4px;
+    text-decoration-color: var(--color-muted);
+    transition: text-decoration-color 160ms var(--ease-out);
+  }
+  .link:hover { text-decoration-color: var(--color-accent); }
+
+  .enter { animation: enter 480ms var(--ease-out) backwards; }
 }
 
-/* Grille de fond très légère, comme l'ancienne version */
-body::before {
-  content: '';
-  position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background-image:
-    repeating-linear-gradient(0deg, transparent 0 79px, rgb(0 230 118 / 0.02) 79px 80px),
-    repeating-linear-gradient(90deg, transparent 0 79px, rgb(0 230 118 / 0.02) 79px 80px);
+@media (min-width: 768px) {
+  .section { padding-block: 112px; }
+  .title { font-size: 44px; line-height: 48px; }
 }
 
-::selection { background: var(--color-green); color: var(--color-ink); }
-
-:focus-visible { outline: 2px solid var(--color-green); outline-offset: 3px; border-radius: 4px; }
-
-.label {
-  font-family: var(--font-cond);
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--color-green);
-  display: inline-flex; align-items: center; gap: 0.75rem;
-}
-.label::before { content: ''; width: 28px; height: 1px; background: currentColor; }
-
-.section-title {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  line-height: 0.95;
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
-  letter-spacing: -0.5px;
-  padding-top: 0.12em; /* place pour les accents des majuscules */
-}
-
-/* Bandeau défilant des compétences */
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee-track { animation: marquee 40s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
-@keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgb(0 230 118 / 0.6); }
-  100% { box-shadow: 0 0 0 10px rgb(0 230 118 / 0); }
-}
-.pulse-dot { animation: pulse-ring 1.6s ease-out infinite; }
+@keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee-track, .pulse-dot { animation: none; }
+  .enter { animation: none; }
 }
