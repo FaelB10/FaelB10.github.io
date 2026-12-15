@@ -1,0 +1,72 @@
+@import "tailwindcss" source("../src");
+
+@theme {
+  --color-green: #00e676;
+  --color-green-dark: #00a152;
+  --color-ink: #04080a;
+  --color-navy: #050d14;
+  --color-paper: #f0f4f0;
+  --color-grey: #93a7b1; /* 7.6:1 sur --color-ink */
+  --color-mid: #c8d8de;
+  --color-card: #0b1a10;
+  --font-display: 'Anton', sans-serif;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-cond: 'Barlow Condensed', 'Barlow', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Grille de fond très légère, comme l'ancienne version */
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 79px, rgb(0 230 118 / 0.02) 79px 80px),
+    repeating-linear-gradient(90deg, transparent 0 79px, rgb(0 230 118 / 0.02) 79px 80px);
+}
+
+::selection { background: var(--color-green); color: var(--color-ink); }
+
+:focus-visible { outline: 2px solid var(--color-green); outline-offset: 3px; border-radius: 4px; }
+
+.label {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-green);
+  display: inline-flex; align-items: center; gap: 0.75rem;
+}
+.label::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+
+.section-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.95;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  letter-spacing: -0.5px;
+  padding-top: 0.12em; /* place pour les accents des majuscules */
+}
+
+/* Bandeau défilant des compétences */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(0 230 118 / 0.6); }
+  100% { box-shadow: 0 0 0 10px rgb(0 230 118 / 0); }
+}
+.pulse-dot { animation: pulse-ring 1.6s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .pulse-dot { animation: none; }
+}
