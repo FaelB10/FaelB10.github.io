@@ -349,9 +349,11 @@
     .pk-detail strong { color: var(--white); font-weight: 700; }
 
     .pk-shot { display: block; margin: -2.2rem -2.2rem 1.6rem; }
-    .pk-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+    .pk-shot img, .pk-shot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
     .pk-link { display: inline-block; margin-top: 1.2rem; color: var(--green); font-weight: 700; text-decoration: none; position: relative; }
     .pk-link:hover { text-decoration: underline; }
+    .pk-link + .pk-link { margin-left: 1.4rem; }
+    .pk-note { display: block; margin-top: .4rem; font-size: .8rem; opacity: .7; }
     .pk-shot:focus-visible, .pk-link:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
 
     /* ── COMPÉTENCES ── */
@@ -630,7 +632,7 @@
         </div>
 
         <div class="proj-card" data-poste="JAV">
-          <a class="pk-shot" href="img/pixel-casino.webp" target="_blank" rel="noopener"><img src="img/pixel-casino.webp" width="1280" height="720" loading="lazy" alt="Lobby du casino en pixel art" /></a>
+          <div class="pk-shot"><video src="video/pixel-casino.mp4" poster="img/pixel-casino.webp" width="1280" height="720" controls preload="none" playsinline aria-label="Vidéo d'une partie de Pixel Casino : blackjack, roulette et machine à sous"></video></div>
           <div class="pk-poste">Jeu 2D — Orienté objet</div>
           <div class="pk-lang">Pixel Casino</div>
           <div class="pk-desc">Java · LibGDX · JUnit · Maven</div>
@@ -666,7 +668,7 @@
         </div>
 
         <div class="proj-card" data-poste="DET">
-          <a class="pk-shot" href="img/codewash.webp" target="_blank" rel="noopener"><img src="img/codewash.webp" width="1600" height="900" loading="lazy" alt="Écran de combat du jeu éducatif CodeWash" /></a>
+          <a class="pk-shot" href="demo/codewash/" target="_blank" rel="noopener" aria-label="Jouer à la démo de CodeWash"><img src="img/codewash.webp" width="1600" height="900" loading="lazy" alt="Écran de combat du jeu éducatif CodeWash" /></a>
           <div class="pk-poste">Refactoring — Dette technique</div>
           <div class="pk-lang">CodeWash</div>
           <div class="pk-desc">React · Vite · Electron · Vitest</div>
@@ -674,7 +676,8 @@
             Reprise d'un jeu éducatif existant : registre de dette technique, tests, traductions, allègement.
             <strong>Jeu passé de 242 à 33 Mo.</strong>
           </div>
-          <a class="pk-link" href="https://github.com/FaelB10/codewash" target="_blank" rel="noopener" aria-label="Voir le code de CodeWash">Voir le code →</a>
+          <a class="pk-link" href="demo/codewash/" target="_blank" rel="noopener">Jouer à la démo →</a><a class="pk-link" href="https://github.com/FaelB10/codewash" target="_blank" rel="noopener" aria-label="Voir le code de CodeWash">Voir le code →</a>
+          <span class="pk-note">Démo sans les images ni les sons d'origine, retirés pour des raisons de droits.</span>
         </div>
 
         <div class="proj-card" data-poste="N8N">
@@ -776,6 +779,15 @@
             <div class="tl-ti">Employé polyvalent — Intermarché</div>
             <div class="tl-or">Mission d'intérim</div>
             <div class="tl-de">Service client, encaissement, réassort et organisation du magasin.</div>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="tl-dot">XP</div>
+          <div class="tl-b">
+            <div class="tl-yr">Juin 2026 — 1 mois</div>
+            <div class="tl-ti">Immersion en entreprise — JUK Digital</div>
+            <div class="tl-or">À distance, en visioconférence</div>
+            <div class="tl-de">Observation d'une équipe de quatre personnes qui gère à la fois des serveurs de jeu communautaires et des sites web pour des clients. J'y ai découvert la polyvalence d'une petite structure, la gestion des incidents en dehors des horaires et l'importance du modèle économique.</div>
           </div>
         </div>
         <div class="tl">
